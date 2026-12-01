@@ -13,6 +13,7 @@ spec:
       key: example-key
       name: example-secret
     description: Managed by Terraform
+    feedUrl: https://api.nuget.org/v3/index.json
     projectIdSelector:
       matchLabels:
         testing.upbound.io/example-name: example

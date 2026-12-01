@@ -11,7 +11,7 @@ spec:
     description: Managed by Terraform
     projectIdSelector:
       matchLabels:
-        testing.upbound.io/example-name: azuredevops_project
+        testing.upbound.io/example-name: example
     state: Active
     tags:
     - Tag

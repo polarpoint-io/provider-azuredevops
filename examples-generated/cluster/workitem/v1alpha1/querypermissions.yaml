@@ -9,9 +9,10 @@ metadata:
 spec:
   forProvider:
     permissions:
-      CreateRepository: Deny
-      DeleteRepository: Deny
-      RenameRepository: NotSet
+      Contribute: Deny
+      Delete: Deny
+      ManagePermissions: NotSet
+      Read: Allow
     principal: ${data.azuredevops_group.example-readers.id}
     projectIdSelector:
       matchLabels:

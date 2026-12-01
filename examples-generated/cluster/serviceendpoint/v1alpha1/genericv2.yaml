@@ -8,10 +8,6 @@ metadata:
   name: example
 spec:
   forProvider:
-    authorizationParametersSecretRef:
-      key: example-key
-      name: example-secret
-      namespace: upbound-system
     authorizationScheme: UsernamePassword
     description: Managed by Terraform
     name: Example Generic Service Endpoint
@@ -19,7 +15,7 @@ spec:
       matchLabels:
         testing.upbound.io/example-name: example
     serverUrl: https://example.com
-    service_endpoint_type: generic
+    type: generic
 
 ---
 
