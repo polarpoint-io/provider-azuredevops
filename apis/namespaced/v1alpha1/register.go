@@ -7,7 +7,7 @@ import (
 
 // Package type metadata.
 const (
-	Group   = "template.m.crossplane.io"
+	Group   = "azuredevops.m.polarpoint.io"
 	Version = "v1alpha1"
 )
 
