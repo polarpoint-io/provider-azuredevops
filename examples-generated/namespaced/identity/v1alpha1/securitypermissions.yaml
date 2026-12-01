@@ -1,0 +1,17 @@
+apiVersion: identity.azuredevops.m.polarpoint.io/v1alpha1
+kind: SecurityPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/securitypermissions
+  labels:
+    testing.upbound.io/example-name: collection_perms
+  name: collection-perms
+  namespace: crossplane-system
+spec:
+  forProvider:
+    namespaceId: ${data.azuredevops_security_namespace.collection.id}
+    permissions:
+      GENERIC_READ: allow
+      GENERIC_WRITE: allow
+    principal: ${data.azuredevops_group.example.descriptor}
+    token: ${data.azuredevops_security_namespace_token.collection.token}

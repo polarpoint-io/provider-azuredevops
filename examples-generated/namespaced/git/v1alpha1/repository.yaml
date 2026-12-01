@@ -1,0 +1,36 @@
+apiVersion: git.azuredevops.m.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: git/v1alpha1/repository
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    defaultBranch: refs/heads/main
+    initialization:
+    - initType: Clean
+    name: Example Git Repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: git/v1alpha1/repository
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

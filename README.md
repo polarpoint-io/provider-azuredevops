@@ -17,17 +17,32 @@ from the [microsoft/azuredevops](https://registry.terraform.io/providers/microso
 Terraform provider (currently v1.16.0) and exposes XRM-conformant managed
 resources for the Azure DevOps API.
 
-Both cluster-scoped (`*.azuredevops.polarpoint.io`) and namespaced
-(`*.azuredevops.m.polarpoint.io`) APIs are generated.
-
 ## Supported resources
 
-| Kind | API group | Terraform resource |
-|------|-----------|--------------------|
-| `Project` | `project.azuredevops.polarpoint.io` | `azuredevops_project` |
+All 131 resources of the Terraform provider are generated, in 14 API groups. Every kind is served cluster scoped (`<group>.azuredevops.polarpoint.io`) and namespaced (`<group>.azuredevops.m.polarpoint.io`), so there are 262 managed resource CRDs.
 
-More resources are added by listing them in `config/external_name.go` and,
-where needed, adding a configurator under `config/<scope>/<group>/`.
+| Group | Covers | Kinds |
+|-------|--------|-------|
+| `project` | Projects, areas, features and project-level permissions | `Area`, `AreaPermissions`, `Features`, `IterationPermissions`, `Permissions`, `PipelineSettings`, `Project`, `TaggingPermissions`, `Tags` |
+| `git` | Repositories, branches, files and Git permissions | `Permissions`, `Repository`, `RepositoryBranch`, `RepositoryFile` |
+| `policy` | Branch and repository policies | `BranchAutoReviewers`, `BranchBuildValidation`, `BranchCommentResolution`, `BranchMergeTypes`, `BranchMinReviewers`, `BranchStatusCheck`, `BranchWorkItemLinking`, `RepositoryAuthorEmailPattern`, `RepositoryCaseEnforcement`, `RepositoryCheckCredentials`, `RepositoryFilePathPattern`, `RepositoryMaxFileSize`, `RepositoryMaxPathLength`, `RepositoryReservedNames` |
+| `build` | Build definitions (pipelines) and folders | `Definition`, `DefinitionPermissions`, `Folder`, `FolderPermissions` |
+| `pipeline` | Agent pools and queues, environments, checks, variable groups and pipeline authorizations | `AgentPool`, `AgentQueue`, `CheckApproval`, `CheckBranchControl`, `CheckBusinessHours`, `CheckExclusiveLock`, `CheckRESTAPI`, `CheckRequiredTemplate`, `DeploymentGroup`, `ElasticPool`, `Environment`, `EnvironmentResourceKubernetes`, `LibraryPermissions`, `PipelineAuthorization`, `ResourceAuthorization`, `VariableGroup`, `VariableGroupPermissions`, `VariableGroupVariable` |
+| `serviceendpoint` | Service connections | `AWS`, `ArgoCD`, `Artifactory`, `AzureCR`, `AzureDevOps`, `AzureRM`, `AzureServiceBus`, `Bitbucket`, `BlackDuck`, `CheckmarxOne`, `CheckmarxSAST`, `CheckmarxSCA`, `DockerRegistry`, `DynamicsLifecycleServices`, `ExternalTFS`, `GCPTerraform`, `Generic`, `GenericGit`, `GenericV2`, `GitHub`, `GitHubEnterprise`, `GitLab`, `IncomingWebhook`, `JFrogArtifactoryV2`, `JFrogDistributionV2`, `JFrogPlatformV2`, `JFrogXrayV2`, `Jenkins`, `Kubernetes`, `Maven`, `NPM`, `Nexus`, `NuGet`, `OctopusDeploy`, `OpenShift`, `Permissions`, `RunPipeline`, `SSH`, `ServiceFabric`, `Snyk`, `SonarCloud`, `SonarQube`, `VisualStudioMarketplace` |
+| `identity` | Groups, memberships, entitlements and security permissions | `Group`, `GroupEntitlement`, `GroupMembership`, `SecurityPermissions`, `SecurityRoleAssignment`, `ServicePrincipalEntitlement`, `UserEntitlement` |
+| `team` | Teams, their members and administrators, and dashboards | `Administrators`, `Dashboard`, `Members`, `Team` |
+| `feed` | Artifacts feeds | `Feed`, `Permission`, `RetentionPolicy` |
+| `wiki` | Wikis and wiki pages | `Page`, `Wiki` |
+| `workitem` | Work items, queries and fields | `Field`, `Query`, `QueryFolder`, `QueryPermissions`, `WorkItem` |
+| `process` | Inherited process customization | `Control`, `Field`, `Group`, `InheritedControl`, `InheritedPage`, `InheritedState`, `Page`, `PickList`, `Process`, `ProcessPermissions`, `Rule`, `State`, `SystemControl`, `WorkItemType` |
+| `servicehook` | Service hooks | `Permissions`, `StorageQueuePipelines`, `WebhookTFS` |
+| `organization` | Organization extensions | `Extension` |
+
+References between resources are resolved for project, repository, build definition, team, feed, variable group, query folder and process IDs, so a manifest can point at another managed resource with `projectIdRef` or `projectIdSelector` (and the equivalents for other fields) instead of a hard-coded ID.
+
+Every kind uses the Terraform resource ID as its external name. To import an existing object, set the `crossplane.io/external-name` annotation to the import ID given in the [Terraform provider docs](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs) for that resource.
+
+The `examples-generated/` directory has an example manifest for every kind.
 
 ## Getting started
 

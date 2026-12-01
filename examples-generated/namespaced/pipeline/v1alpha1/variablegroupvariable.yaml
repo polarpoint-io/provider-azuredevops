@@ -1,0 +1,61 @@
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: VariableGroupVariable
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/variablegroupvariable
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: key2
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    value: val2
+    variableGroupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/variablegroupvariable
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile
+
+---
+
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: VariableGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/variablegroupvariable
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    allowAccess: true
+    description: Example Variable Group Description
+    name: Example Variable Group
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    variable:
+    - name: key1
+      value: val1

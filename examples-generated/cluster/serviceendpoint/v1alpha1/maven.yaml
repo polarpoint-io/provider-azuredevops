@@ -1,0 +1,40 @@
+apiVersion: serviceendpoint.azuredevops.polarpoint.io/v1alpha1
+kind: Maven
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/maven
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    authenticationToken:
+    - tokenSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    description: Service Endpoint for 'Maven' (Managed by Terraform)
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    repositoryId: example
+    serviceEndpointName: maven-example
+    url: https://example.com
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/maven
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

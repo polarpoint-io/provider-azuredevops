@@ -1,0 +1,17 @@
+apiVersion: process.azuredevops.m.polarpoint.io/v1alpha1
+kind: PickList
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/picklist
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    items:
+    - Low
+    - Medium
+    - High
+    - Critical
+    name: Priority Levels

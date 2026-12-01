@@ -1,0 +1,112 @@
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: CheckRESTAPI
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkrestapi
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    body: '{"params":"value"}'
+    completionEvent: ApiResponse
+    connectedServiceName: ${azuredevops_serviceendpoint_generic.example_azure.service_endpoint_name}
+    connectedServiceNameSelector: connectedServiceName
+    displayName: Example REST API Check
+    headers: '{"contentType":"application/json"}'
+    method: POST
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    retryInterval: 4000
+    successCriteria: eq(root['status'], '200')
+    targetResourceId: ${azuredevops_serviceendpoint_generic.example.id}
+    targetResourceType: endpoint
+    timeout: "40000"
+    urlSuffix: user/1
+    variableGroupName: Example Variable Group
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkrestapi
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Example Project
+
+---
+
+apiVersion: serviceendpoint.azuredevops.m.polarpoint.io/v1alpha1
+kind: Generic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkrestapi
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverUrl: https://some-server.example.com
+    serviceEndpointName: Example Generic
+    username: username
+
+---
+
+apiVersion: serviceendpoint.azuredevops.m.polarpoint.io/v1alpha1
+kind: Generic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkrestapi
+  labels:
+    testing.upbound.io/example-name: example_azure
+  name: example-azure
+  namespace: crossplane-system
+spec:
+  forProvider:
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverUrl: https://dev.azure.com/
+    serviceEndpointName: Example Generic Azure
+    username: username
+
+---
+
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: VariableGroup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkrestapi
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    allowAccess: true
+    name: Example Variable Group
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    variable:
+    - name: FOO
+      value: BAR

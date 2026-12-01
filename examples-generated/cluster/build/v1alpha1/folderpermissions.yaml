@@ -1,0 +1,66 @@
+apiVersion: build.azuredevops.polarpoint.io/v1alpha1
+kind: FolderPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: build/v1alpha1/folderpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    path: \ExampleFolder
+    permissions:
+      AdministerBuildPermissions: NotSet
+      DeleteBuildDefinition: Deny
+      DeleteBuilds: Deny
+      DestroyBuilds: Deny
+      EditBuildDefinition: Deny
+      EditBuildQuality: Allow
+      ManageBuildQualities: Deny
+      ManageBuildQueue: Deny
+      QueueBuilds: Allow
+      RetainIndefinitely: Allow
+      StopBuilds: Allow
+      UpdateBuildInformation: Deny
+      ViewBuildDefinition: Allow
+      ViewBuilds: Allow
+    principal: ${data.azuredevops_group.example-readers.id}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: build.azuredevops.polarpoint.io/v1alpha1
+kind: Folder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: build/v1alpha1/folderpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: ExampleFolder description
+    path: \ExampleFolder
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: build/v1alpha1/folderpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

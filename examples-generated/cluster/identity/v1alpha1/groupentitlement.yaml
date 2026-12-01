@@ -1,0 +1,11 @@
+apiVersion: identity.azuredevops.polarpoint.io/v1alpha1
+kind: GroupEntitlement
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/groupentitlement
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    displayName: Group Name

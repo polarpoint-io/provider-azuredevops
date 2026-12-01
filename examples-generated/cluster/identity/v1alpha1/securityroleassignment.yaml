@@ -1,0 +1,66 @@
+apiVersion: identity.azuredevops.polarpoint.io/v1alpha1
+kind: SecurityRoleAssignment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/securityroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    identityId: ${azuredevops_group.example.group_id}
+    resourceId: ${format("%s_%s", azuredevops_project.example.id, azuredevops_environment.example.id)}
+    roleName: Administrator
+    scope: distributedtask.environmentreferencerole
+
+---
+
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/securityroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Example pipeline deployment environment
+    name: Example Environment
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: identity.azuredevops.polarpoint.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/securityroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Description of example group
+    displayName: Example group
+    scope: ${azuredevops_project.example.id}
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/securityroleassignment
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

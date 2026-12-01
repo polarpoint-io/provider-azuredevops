@@ -1,0 +1,73 @@
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Control
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/control
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    controlId: System.Title
+    groupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    label: Title
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    workItemTypeReferenceName: ${azuredevops_workitemtrackingprocess_workitemtype.example.reference_name}
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/control
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    label: Custom Group
+    pageIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    sectionId: ${azuredevops_workitemtrackingprocess_workitemtype.example.pages[0].sections[0].id}
+    workItemTypeReferenceName: ${azuredevops_workitemtrackingprocess_workitemtype.example.reference_name}
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/control
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-process
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: WorkItemType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/control
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

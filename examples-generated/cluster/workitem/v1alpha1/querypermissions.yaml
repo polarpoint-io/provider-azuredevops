@@ -1,0 +1,36 @@
+apiVersion: workitem.azuredevops.polarpoint.io/v1alpha1
+kind: QueryPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/querypermissions
+  labels:
+    testing.upbound.io/example-name: project-wiq-root-permissions
+  name: project-wiq-root-permissions
+spec:
+  forProvider:
+    permissions:
+      CreateRepository: Deny
+      DeleteRepository: Deny
+      RenameRepository: NotSet
+    principal: ${data.azuredevops_group.example-readers.id}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/querypermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

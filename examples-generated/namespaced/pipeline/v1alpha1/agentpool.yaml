@@ -1,0 +1,14 @@
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: AgentPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/agentpool
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    autoProvision: false
+    autoUpdate: false
+    name: Example-pool

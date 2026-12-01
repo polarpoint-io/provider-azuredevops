@@ -1,0 +1,52 @@
+apiVersion: process.azuredevops.m.polarpoint.io/v1alpha1
+kind: State
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/state
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    color: '#5688E0'
+    name: Ready
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    stateCategory: Proposed
+    workItemTypeId: ${azuredevops_workitemtrackingprocess_workitemtype.example.reference_name}
+
+---
+
+apiVersion: process.azuredevops.m.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/state
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example-process
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc
+
+---
+
+apiVersion: process.azuredevops.m.polarpoint.io/v1alpha1
+kind: WorkItemType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/state
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

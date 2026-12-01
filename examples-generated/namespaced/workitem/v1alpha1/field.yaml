@@ -1,0 +1,14 @@
+apiVersion: workitem.azuredevops.m.polarpoint.io/v1alpha1
+kind: Field
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/field
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: My Custom Field
+    referenceName: Custom.MyCustomField
+    type: string

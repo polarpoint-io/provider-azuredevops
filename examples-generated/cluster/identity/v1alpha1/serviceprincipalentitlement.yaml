@@ -1,0 +1,11 @@
+apiVersion: identity.azuredevops.polarpoint.io/v1alpha1
+kind: ServicePrincipalEntitlement
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/serviceprincipalentitlement
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    originId: 00000000-0000-0000-0000-000000000000

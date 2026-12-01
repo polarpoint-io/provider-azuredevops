@@ -1,0 +1,56 @@
+apiVersion: feed.azuredevops.m.polarpoint.io/v1alpha1
+kind: RetentionPolicy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: feed/v1alpha1/retentionpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    countLimit: 20
+    daysToKeepRecentlyDownloadedPackages: 30
+    feedIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: feed.azuredevops.m.polarpoint.io/v1alpha1
+kind: Feed
+metadata:
+  annotations:
+    meta.upbound.io/example-id: feed/v1alpha1/retentionpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: ExampleFeed
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: feed/v1alpha1/retentionpolicy
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

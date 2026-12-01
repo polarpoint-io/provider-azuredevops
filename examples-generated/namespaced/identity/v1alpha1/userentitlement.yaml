@@ -1,0 +1,12 @@
+apiVersion: identity.azuredevops.m.polarpoint.io/v1alpha1
+kind: UserEntitlement
+metadata:
+  annotations:
+    meta.upbound.io/example-id: identity/v1alpha1/userentitlement
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    principalName: foo@contoso.com
