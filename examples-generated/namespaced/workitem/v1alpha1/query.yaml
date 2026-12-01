@@ -1,0 +1,40 @@
+apiVersion: workitem.azuredevops.m.polarpoint.io/v1alpha1
+kind: Query
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/query
+  labels:
+    testing.upbound.io/example-name: all_issues
+  name: all-issues
+  namespace: crossplane-system
+spec:
+  forProvider:
+    area: Shared Queries
+    name: All Active Issues
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    wiql: |
+      SELECT [System.Id], [System.Title], [System.State]
+      FROM WorkItems
+      WHERE [System.WorkItemType] = 'Issue'
+        AND [System.State] <> 'Closed'
+      ORDER BY [System.ChangedDate] DESC
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/query
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

@@ -1,13 +1,14 @@
+# A private Git project with the Agile process.
 apiVersion: project.azuredevops.polarpoint.io/v1alpha1
 kind: Project
 metadata:
-  name: example-project
+  name: e2e-project
+  labels:
+    testing.upbound.io/example-name: project
 spec:
   forProvider:
-    name: crossplane-example
-    description: Managed by Crossplane
+    name: xp-project-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
     visibility: private
     versionControl: Git
     workItemTemplate: Agile
-  providerConfigRef:
-    name: default

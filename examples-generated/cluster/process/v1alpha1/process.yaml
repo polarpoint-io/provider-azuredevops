@@ -1,0 +1,12 @@
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/process
+  labels:
+    testing.upbound.io/example-name: custom_agile
+  name: custom-agile
+spec:
+  forProvider:
+    name: custom_agile
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc

@@ -1,0 +1,57 @@
+apiVersion: team.azuredevops.m.polarpoint.io/v1alpha1
+kind: Members
+metadata:
+  annotations:
+    meta.upbound.io/example-id: team/v1alpha1/members
+  labels:
+    testing.upbound.io/example-name: example-team-members
+  name: example-team-members
+  namespace: crossplane-system
+spec:
+  forProvider:
+    members:
+    - ${data.azuredevops_group.example-project-readers.descriptor}
+    mode: overwrite
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    teamIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: team/v1alpha1/members
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile
+
+---
+
+apiVersion: team.azuredevops.m.polarpoint.io/v1alpha1
+kind: Team
+metadata:
+  annotations:
+    meta.upbound.io/example-id: team/v1alpha1/members
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Example Project
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

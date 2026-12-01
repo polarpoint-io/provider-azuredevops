@@ -1,0 +1,58 @@
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: ResourceAuthorization
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/resourceauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    authorized: true
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    resourceId: ${azuredevops_serviceendpoint_bitbucket.example.id}
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/resourceauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile
+
+---
+
+apiVersion: serviceendpoint.azuredevops.m.polarpoint.io/v1alpha1
+kind: Bitbucket
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/resourceauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serviceEndpointName: example-bitbucket
+    username: username

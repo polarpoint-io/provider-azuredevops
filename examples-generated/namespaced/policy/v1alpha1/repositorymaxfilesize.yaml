@@ -1,0 +1,58 @@
+apiVersion: policy.azuredevops.m.polarpoint.io/v1alpha1
+kind: RepositoryMaxFileSize
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/repositorymaxfilesize
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    blocking: true
+    enabled: true
+    maxFileSize: 1
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    repositoryIdsRefs:
+    - name: example
+
+---
+
+apiVersion: git.azuredevops.m.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/repositorymaxfilesize
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    initialization:
+    - initType: Clean
+    name: Example Repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/repositorymaxfilesize
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

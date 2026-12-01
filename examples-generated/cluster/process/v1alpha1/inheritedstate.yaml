@@ -1,0 +1,49 @@
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: InheritedState
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedstate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: New
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    visible: false
+    workItemTypeId: ${azuredevops_workitemtrackingprocess_workitemtype.example.reference_name}
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedstate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-process
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: WorkItemType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedstate
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Bug
+    parentWorkItemReferenceName: Microsoft.VSTS.WorkItemTypes.Bug
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example

@@ -1,0 +1,26 @@
+# A build pipeline folder in a new project.
+apiVersion: build.azuredevops.polarpoint.io/v1alpha1
+kind: Folder
+metadata:
+  name: e2e-build-folder
+spec:
+  forProvider:
+    path: '\crossplane'
+    description: Pipelines managed by Crossplane
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: buildfolder
+---
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: e2e-buildfolder-project
+  labels:
+    testing.upbound.io/example-name: buildfolder
+spec:
+  forProvider:
+    name: xp-buildfolder-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile

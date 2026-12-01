@@ -7,4 +7,28 @@
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *Area) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *AreaPermissions) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Features) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *IterationPermissions) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Permissions) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PipelineSettings) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Project) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *TaggingPermissions) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *Tags) Hub() {}

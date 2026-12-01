@@ -1,0 +1,39 @@
+apiVersion: serviceendpoint.azuredevops.m.polarpoint.io/v1alpha1
+kind: AWS
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/aws
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    accessKeyId: 00000000-0000-0000-0000-000000000000
+    description: Managed by AzureDevOps
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    secretAccessKeySecretRef:
+      key: example-key
+      name: example-secret
+    serviceEndpointName: Example AWS
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/aws
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

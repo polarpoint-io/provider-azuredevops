@@ -1,0 +1,84 @@
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: EnvironmentResourceKubernetes
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/environmentresourcekubernetes
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    clusterName: example-aks
+    environmentId: ${azuredevops_environment.example.id}
+    name: Example
+    namespace: default
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serviceEndpointIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    tags:
+    - tag1
+    - tag2
+
+---
+
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: Environment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/environmentresourcekubernetes
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example Environment
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/environmentresourcekubernetes
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile
+
+---
+
+apiVersion: serviceendpoint.azuredevops.polarpoint.io/v1alpha1
+kind: Kubernetes
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/environmentresourcekubernetes
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    apiserverUrl: https://sample-kubernetes-cluster.hcp.westeurope.azmk8s.io
+    authorizationType: AzureSubscription
+    azureSubscription:
+    - clusterName: example-aks
+      namespace: default
+      resourcegroupId: example-rg
+      subscriptionId: 00000000-0000-0000-0000-000000000000
+      subscriptionName: Example
+      tenantId: 00000000-0000-0000-0000-000000000000
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serviceEndpointName: Example Kubernetes

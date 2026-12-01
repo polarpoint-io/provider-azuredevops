@@ -1,0 +1,33 @@
+apiVersion: servicehook.azuredevops.m.polarpoint.io/v1alpha1
+kind: WebhookTFS
+metadata:
+  annotations:
+    meta.upbound.io/example-id: servicehook/v1alpha1/webhooktfs
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    gitPush:
+    - branch: refs/heads/main
+      repositoryId: ${azuredevops_git_repository.example.id}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    url: https://example.com/webhook
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: servicehook/v1alpha1/webhooktfs
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: example-project

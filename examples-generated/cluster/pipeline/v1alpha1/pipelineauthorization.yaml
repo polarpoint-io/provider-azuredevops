@@ -1,0 +1,66 @@
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: PipelineAuthorization
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/pipelineauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    resourceId: ${azuredevops_agent_queue.example.id}
+    type: queue
+
+---
+
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: AgentPool
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/pipelineauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    autoProvision: false
+    autoUpdate: false
+    name: Example Pool
+
+---
+
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: AgentQueue
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/pipelineauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    agentPoolId: ${azuredevops_agent_pool.example.id}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/pipelineauthorization
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

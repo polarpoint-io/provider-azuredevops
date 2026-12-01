@@ -1,0 +1,29 @@
+# A Git repository, initialised with a main branch, in a new project.
+apiVersion: git.azuredevops.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  name: e2e-repository
+  labels:
+    testing.upbound.io/example-name: repository
+spec:
+  forProvider:
+    name: example-repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: repository
+    initialization:
+      - initType: Clean
+---
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: e2e-repository-project
+  labels:
+    testing.upbound.io/example-name: repository
+spec:
+  forProvider:
+    name: xp-repository-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile

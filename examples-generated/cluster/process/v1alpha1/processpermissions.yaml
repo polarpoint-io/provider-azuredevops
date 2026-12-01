@@ -1,0 +1,33 @@
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: ProcessPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/processpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    permissions:
+      AdministerProcessPermissions: Allow
+      Delete: Deny
+      Edit: Allow
+    principal: ${data.azuredevops_group.example-group.id}
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/processpermissions
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example Process
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc

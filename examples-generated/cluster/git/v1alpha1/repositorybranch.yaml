@@ -1,0 +1,51 @@
+apiVersion: git.azuredevops.polarpoint.io/v1alpha1
+kind: RepositoryBranch
+metadata:
+  annotations:
+    meta.upbound.io/example-id: git/v1alpha1/repositorybranch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-branch-name
+    refBranch: ${azuredevops_git_repository.example.default_branch}
+    repositoryIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: git.azuredevops.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: git/v1alpha1/repositorybranch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    initialization:
+    - initType: Clean
+    name: Example Git Repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: git/v1alpha1/repositorybranch
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

@@ -1,0 +1,43 @@
+# A generic (v2) service connection whose authorization parameters come from a
+# Secret. Every key in the Secret becomes one authorization parameter.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: e2e-genericv2-auth
+  namespace: crossplane-system
+type: Opaque
+stringData:
+  username: example-user
+  password: example-password
+---
+apiVersion: serviceendpoint.azuredevops.polarpoint.io/v1alpha1
+kind: GenericV2
+metadata:
+  name: e2e-genericv2
+spec:
+  forProvider:
+    name: example-generic-endpoint
+    description: Managed by Crossplane
+    type: generic
+    serverUrl: https://example.com
+    authorizationScheme: UsernamePassword
+    authorizationParametersSecretRef:
+      name: e2e-genericv2-auth
+      namespace: crossplane-system
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: genericv2
+---
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: e2e-genericv2-project
+  labels:
+    testing.upbound.io/example-name: genericv2
+spec:
+  forProvider:
+    name: xp-genericv2-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile

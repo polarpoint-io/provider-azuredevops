@@ -1,0 +1,70 @@
+apiVersion: policy.azuredevops.m.polarpoint.io/v1alpha1
+kind: BranchMinReviewers
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchminreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    blocking: true
+    enabled: true
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    settings:
+    - allowCompletionWithRejectsOrWaits: false
+      lastPusherCannotApprove: true
+      onLastIterationRequireVote: false
+      onPushResetApprovedVotes: true
+      reviewerCount: 7
+      scope:
+      - matchType: Exact
+        repositoryIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: example
+        repositoryRef: ${azuredevops_git_repository.example.default_branch}
+      - matchType: Prefix
+        repositoryIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: example
+        repositoryRef: refs/heads/releases
+      - matchType: DefaultBranch
+      submitterCanVote: false
+
+---
+
+apiVersion: git.azuredevops.m.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchminreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    initialization:
+    - initType: Clean
+    name: Example Repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchminreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: Example Project

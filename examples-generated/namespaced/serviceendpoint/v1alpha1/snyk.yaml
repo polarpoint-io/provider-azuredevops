@@ -1,0 +1,39 @@
+apiVersion: serviceendpoint.azuredevops.m.polarpoint.io/v1alpha1
+kind: Snyk
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/snyk
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    apiTokenSecretRef:
+      key: example-key
+      name: example-secret
+    description: Managed by Terraform
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverUrl: https://snyk.io/
+    serviceEndpointName: Example Snyk
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/snyk
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

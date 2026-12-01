@@ -1,0 +1,76 @@
+apiVersion: policy.azuredevops.polarpoint.io/v1alpha1
+kind: BranchAutoReviewers
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchautoreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    blocking: true
+    enabled: true
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    settings:
+    - autoReviewerIds:
+      - ${azuredevops_user_entitlement.example.id}
+      message: Auto reviewer
+      pathFilters:
+      - '*/src/*.ts'
+      scope:
+      - matchType: Exact
+        repositoryIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: example
+        repositoryRef: ${azuredevops_git_repository.example.default_branch}
+      submitterCanVote: false
+
+---
+
+apiVersion: git.azuredevops.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchautoreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    initialization:
+    - initType: Clean
+    name: Example Repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchautoreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example Project
+
+---
+
+apiVersion: identity.azuredevops.polarpoint.io/v1alpha1
+kind: UserEntitlement
+metadata:
+  annotations:
+    meta.upbound.io/example-id: policy/v1alpha1/branchautoreviewers
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountLicenseType: basic
+    principalName: mail@email.com

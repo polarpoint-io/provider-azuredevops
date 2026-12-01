@@ -1,0 +1,44 @@
+apiVersion: serviceendpoint.azuredevops.polarpoint.io/v1alpha1
+kind: OpenShift
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/openshift
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    acceptUntrustedCerts: true
+    authBasic:
+    - passwordSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+      usernameSecretRef:
+        key: example-key
+        name: example-secret
+        namespace: upbound-system
+    certificateAuthorityFile: /opt/file
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverUrl: https://example.server
+    serviceEndpointName: Example Openshift
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: serviceendpoint/v1alpha1/openshift
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

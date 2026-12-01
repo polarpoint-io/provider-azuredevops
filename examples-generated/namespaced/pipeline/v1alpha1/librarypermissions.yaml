@@ -1,0 +1,38 @@
+apiVersion: pipeline.azuredevops.m.polarpoint.io/v1alpha1
+kind: LibraryPermissions
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/librarypermissions
+  labels:
+    testing.upbound.io/example-name: permissions
+  name: permissions
+  namespace: crossplane-system
+spec:
+  forProvider:
+    permissions:
+      Administer: allow
+      Use: allow
+      View: allow
+    principal: ${data.azuredevops_group.tf-project-readers.id}
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: project
+
+---
+
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/librarypermissions
+  labels:
+    testing.upbound.io/example-name: project
+  name: project
+  namespace: crossplane-system
+spec:
+  forProvider:
+    description: Testing-description
+    name: Testing
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

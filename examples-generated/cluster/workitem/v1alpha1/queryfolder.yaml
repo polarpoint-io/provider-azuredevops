@@ -1,0 +1,33 @@
+apiVersion: workitem.azuredevops.polarpoint.io/v1alpha1
+kind: QueryFolder
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/queryfolder
+  labels:
+    testing.upbound.io/example-name: team_folder
+  name: team-folder
+spec:
+  forProvider:
+    area: Shared Queries
+    name: Team
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workitem/v1alpha1/queryfolder
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    name: Example Project
+    versionControl: Git
+    visibility: private
+    workItemTemplate: Agile

@@ -10,17 +10,43 @@ package namespaced
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/project/v1alpha1"
+	v1alpha1 "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/build/v1alpha1"
+	v1alpha1feed "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/feed/v1alpha1"
+	v1alpha1git "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/git/v1alpha1"
+	v1alpha1identity "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/identity/v1alpha1"
+	v1alpha1organization "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/organization/v1alpha1"
+	v1alpha1pipeline "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/pipeline/v1alpha1"
+	v1alpha1policy "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/policy/v1alpha1"
+	v1alpha1process "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/process/v1alpha1"
+	v1alpha1project "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/project/v1alpha1"
+	v1alpha1serviceendpoint "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/serviceendpoint/v1alpha1"
+	v1alpha1servicehook "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/servicehook/v1alpha1"
+	v1alpha1team "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/team/v1alpha1"
 	v1alpha1namespaced "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/v1alpha1"
 	v1beta1 "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/v1beta1"
+	v1alpha1wiki "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/wiki/v1alpha1"
+	v1alpha1workitem "github.com/polarpoint-io/provider-azuredevops/apis/namespaced/workitem/v1alpha1"
 )
 
 func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
 		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1feed.SchemeBuilder.AddToScheme,
+		v1alpha1git.SchemeBuilder.AddToScheme,
+		v1alpha1identity.SchemeBuilder.AddToScheme,
+		v1alpha1organization.SchemeBuilder.AddToScheme,
+		v1alpha1pipeline.SchemeBuilder.AddToScheme,
+		v1alpha1policy.SchemeBuilder.AddToScheme,
+		v1alpha1process.SchemeBuilder.AddToScheme,
+		v1alpha1project.SchemeBuilder.AddToScheme,
+		v1alpha1serviceendpoint.SchemeBuilder.AddToScheme,
+		v1alpha1servicehook.SchemeBuilder.AddToScheme,
+		v1alpha1team.SchemeBuilder.AddToScheme,
 		v1alpha1namespaced.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
+		v1alpha1wiki.SchemeBuilder.AddToScheme,
+		v1alpha1workitem.SchemeBuilder.AddToScheme,
 	)
 }
 

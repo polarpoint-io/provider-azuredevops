@@ -1,0 +1,54 @@
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: CheckExclusiveLock
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkexclusivelock
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    targetResourceId: ${azuredevops_serviceendpoint_generic.example.id}
+    targetResourceType: endpoint
+    timeout: 43200
+
+---
+
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkexclusivelock
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: Example Project
+
+---
+
+apiVersion: serviceendpoint.azuredevops.polarpoint.io/v1alpha1
+kind: Generic
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pipeline/v1alpha1/checkexclusivelock
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Managed by Terraform
+    passwordSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    serverUrl: https://some-server.example.com
+    serviceEndpointName: Example Generic
+    username: username

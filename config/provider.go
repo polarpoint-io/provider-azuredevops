@@ -5,9 +5,6 @@ import (
 	_ "embed"
 
 	ujconfig "github.com/crossplane/upjet/v2/pkg/config"
-
-	projectCluster "github.com/polarpoint-io/provider-azuredevops/config/cluster/project"
-	projectNamespaced "github.com/polarpoint-io/provider-azuredevops/config/namespaced/project"
 )
 
 const (
@@ -31,12 +28,8 @@ func GetProvider() *ujconfig.Provider {
 			ExternalNameConfigurations(),
 		))
 
-	for _, configure := range []func(provider *ujconfig.Provider){
-		// add custom config functions
-		projectCluster.Configure,
-	} {
-		configure(pc)
-	}
+	configureResources(pc)
+	configureExamples(pc)
 
 	pc.ConfigureResources()
 	return pc
@@ -55,12 +48,8 @@ func GetProviderNamespaced() *ujconfig.Provider {
 			ManagedResourceNamespace: "crossplane-system",
 		}))
 
-	for _, configure := range []func(provider *ujconfig.Provider){
-		// add custom config functions
-		projectNamespaced.Configure,
-	} {
-		configure(pc)
-	}
+	configureResources(pc)
+	configureExamples(pc)
 
 	pc.ConfigureResources()
 	return pc

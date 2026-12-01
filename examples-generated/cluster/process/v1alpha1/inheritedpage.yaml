@@ -1,0 +1,48 @@
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: InheritedPage
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedpage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    label: Custom Details
+    pageId: ${azuredevops_workitemtrackingprocess_workitemtype.example.pages[0].id}
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    workItemTypeId: ${azuredevops_workitemtrackingprocess_workitemtype.example.reference_name}
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: Process
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedpage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example-process
+    parentProcessTypeId: adcc42ab-9882-485e-a3ed-7678f01f66bc
+
+---
+
+apiVersion: process.azuredevops.polarpoint.io/v1alpha1
+kind: WorkItemType
+metadata:
+  annotations:
+    meta.upbound.io/example-id: process/v1alpha1/inheritedpage
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    name: example
+    processIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
