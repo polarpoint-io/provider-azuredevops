@@ -1,0 +1,32 @@
+# A variable group with plain variables in a new project.
+apiVersion: pipeline.azuredevops.polarpoint.io/v1alpha1
+kind: VariableGroup
+metadata:
+  name: e2e-variable-group
+spec:
+  forProvider:
+    name: example-variables
+    description: Managed by Crossplane
+    allowAccess: true
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: variablegroup
+    variable:
+      - name: environment
+        value: test
+      - name: region
+        value: westeurope
+---
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: e2e-variablegroup-project
+  labels:
+    testing.upbound.io/example-name: variablegroup
+spec:
+  forProvider:
+    name: xp-variablegroup-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile

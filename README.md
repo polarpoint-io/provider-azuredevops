@@ -68,6 +68,39 @@ Service principal (`client_id`, `client_secret`, `tenant_id`), certificate
 keys are also accepted. See `examples/cluster/providerconfig/` and
 `examples/cluster/project/` for complete manifests.
 
+## End-to-end tests
+
+The manifests under `examples/` are curated for [uptest](https://github.com/crossplane/uptest).
+Each file is self-contained: it creates its own project with a random name, so tests can run
+side by side and clean up after themselves.
+
+| Example | Kinds exercised |
+|---------|-----------------|
+| `examples/cluster/project/project.yaml` | `Project` |
+| `examples/namespaced/project/project.yaml` | namespaced `Project` with a `ClusterProviderConfig` |
+| `examples/cluster/git/repository.yaml` | `Repository` referencing a `Project` |
+| `examples/cluster/policy/branchminreviewers.yaml` | `BranchMinReviewers` referencing a `Repository` and `Project` |
+| `examples/cluster/pipeline/variablegroup.yaml` | `VariableGroup` referencing a `Project` |
+| `examples/cluster/build/folder.yaml` | build `Folder` referencing a `Project` |
+
+To run them in CI, add a repository secret named `UPTEST_CLOUD_CREDENTIALS` holding the
+credentials JSON shown above, for a test organization. Then comment on a pull request with:
+
+```text
+/test-examples="examples/cluster/project/project.yaml"
+```
+
+A comma-separated list of files or directories runs several examples. To run them locally
+against a kind cluster:
+
+```console
+export UPTEST_CLOUD_CREDENTIALS='{"org_service_url":"https://dev.azure.com/<org>","personal_access_token":"<pat>"}'
+make e2e UPTEST_EXAMPLE_LIST=examples/cluster/project/project.yaml
+```
+
+The personal access token needs full access, or at least read, write and manage scopes for
+Project and Team, Code, Build, and Variable Groups.
+
 ## Developing
 
 Regenerate the schema, CRDs and controllers:

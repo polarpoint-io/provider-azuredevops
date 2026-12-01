@@ -1,12 +1,15 @@
+# A namespaced Project, using the ClusterProviderConfig named default.
 apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
 kind: Project
 metadata:
-  name: example-project
+  name: e2e-project-ns
   namespace: crossplane-system
+  labels:
+    testing.upbound.io/example-name: project-ns
 spec:
   forProvider:
-    name: crossplane-example-ns
-    description: Managed by Crossplane
+    name: xp-project-ns-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
     visibility: private
     versionControl: Git
     workItemTemplate: Agile

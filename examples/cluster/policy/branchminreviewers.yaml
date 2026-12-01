@@ -1,0 +1,52 @@
+# A minimum-reviewers policy on the main branch of a new repository.
+apiVersion: policy.azuredevops.polarpoint.io/v1alpha1
+kind: BranchMinReviewers
+metadata:
+  name: e2e-branch-min-reviewers
+spec:
+  forProvider:
+    enabled: true
+    blocking: true
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: policy
+    settings:
+      - reviewerCount: 2
+        submitterCanVote: false
+        lastPusherCannotApprove: true
+        onPushResetApprovedVotes: true
+        scope:
+          - matchType: Exact
+            repositoryRef: refs/heads/main
+            repositoryIdSelector:
+              matchLabels:
+                testing.upbound.io/example-name: policy
+---
+apiVersion: git.azuredevops.polarpoint.io/v1alpha1
+kind: Repository
+metadata:
+  name: e2e-policy-repository
+  labels:
+    testing.upbound.io/example-name: policy
+spec:
+  forProvider:
+    name: example-repository
+    projectIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: policy
+    initialization:
+      - initType: Clean
+---
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: e2e-policy-project
+  labels:
+    testing.upbound.io/example-name: policy
+spec:
+  forProvider:
+    name: xp-policy-${Rand.RFC1123Subdomain}
+    description: Created by the provider-azuredevops end-to-end tests
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile
