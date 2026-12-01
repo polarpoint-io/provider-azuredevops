@@ -1,4 +1,15 @@
-# Provider Azure DevOps
+# provider-azuredevops
+
+![provider-azuredevops](docs/images/hero.svg)
+
+> [!IMPORTANT]
+> **Unofficial provider.** This is a community project. It is not made, approved, endorsed or
+> supported by Microsoft. "Azure DevOps" is a trademark of its owner and is used here only to
+> describe what the provider manages. Use it at your own risk.
+
+> [!WARNING]
+> **Alpha.** Every kind is `v1alpha1` and has not yet been run against a live Azure DevOps
+> organization. Try it on a test organization before relying on it.
 
 `provider-azuredevops` is a [Crossplane](https://crossplane.io/) provider for
 Azure DevOps. It is built with [Upjet](https://github.com/crossplane/upjet)
