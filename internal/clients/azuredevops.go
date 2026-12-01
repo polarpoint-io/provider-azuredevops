@@ -72,6 +72,10 @@ func TerraformSetupBuilder(version, providerSource, providerVersion string) terr
 				ps.Configuration[k] = v
 			}
 		}
+		// The Terraform provider only uses an OIDC token when use_oidc is set.
+		if _, ok := ps.Configuration["oidc_token"]; ok {
+			ps.Configuration["use_oidc"] = true
+		}
 		return ps, nil
 	}
 }
