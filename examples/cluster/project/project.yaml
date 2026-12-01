@@ -1,0 +1,13 @@
+apiVersion: project.azuredevops.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: example-project
+spec:
+  forProvider:
+    name: crossplane-example
+    description: Managed by Crossplane
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile
+  providerConfigRef:
+    name: default

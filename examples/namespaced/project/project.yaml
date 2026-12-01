@@ -1,0 +1,15 @@
+apiVersion: project.azuredevops.m.polarpoint.io/v1alpha1
+kind: Project
+metadata:
+  name: example-project
+  namespace: crossplane-system
+spec:
+  forProvider:
+    name: crossplane-example-ns
+    description: Managed by Crossplane
+    visibility: private
+    versionControl: Git
+    workItemTemplate: Agile
+  providerConfigRef:
+    kind: ClusterProviderConfig
+    name: default

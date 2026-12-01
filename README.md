@@ -1,21 +1,53 @@
-# Provider Template
+# Provider Azure DevOps
 
-`upjet-provider-template` is a [Crossplane](https://crossplane.io/) provider
-template that is built using [Upjet](https://github.com/crossplane/upjet) code
-generation tools and exposes XRM-conformant managed resources for the Template
-API.
+`provider-azuredevops` is a [Crossplane](https://crossplane.io/) provider for
+Azure DevOps. It is built with [Upjet](https://github.com/crossplane/upjet)
+from the [microsoft/azuredevops](https://registry.terraform.io/providers/microsoft/azuredevops/latest/docs)
+Terraform provider (currently v1.16.0) and exposes XRM-conformant managed
+resources for the Azure DevOps API.
 
-## Getting Started
+Both cluster-scoped (`*.azuredevops.polarpoint.io`) and namespaced
+(`*.azuredevops.m.polarpoint.io`) APIs are generated.
 
-This template serves as a starting point for generating a new [Crossplane Provider](https://docs.crossplane.io/latest/packages/providers/) using the [`upjet`](https://github.com/crossplane/upjet) tooling. Please follow the guide linked below to generate a new Provider:
+## Supported resources
 
-https://github.com/crossplane/upjet/blob/main/docs/generating-a-provider.md
+| Kind | API group | Terraform resource |
+|------|-----------|--------------------|
+| `Project` | `project.azuredevops.polarpoint.io` | `azuredevops_project` |
+
+More resources are added by listing them in `config/external_name.go` and,
+where needed, adding a configurator under `config/<scope>/<group>/`.
+
+## Getting started
+
+Install the provider:
+
+```console
+kubectl apply -f examples/install.yaml
+```
+
+Create a credentials secret and a `ProviderConfig`. The secret holds a JSON
+object whose keys are passed to the Terraform provider. A personal access
+token is the simplest option:
+
+```json
+{
+  "org_service_url": "https://dev.azure.com/<your-org>",
+  "personal_access_token": "<pat>"
+}
+```
+
+Service principal (`client_id`, `client_secret`, `tenant_id`), certificate
+(`client_certificate`, `client_certificate_password`) and OIDC (`oidc_token`)
+keys are also accepted. See `examples/cluster/providerconfig/` and
+`examples/cluster/project/` for complete manifests.
 
 ## Developing
 
-Run code-generation pipeline:
+Regenerate the schema, CRDs and controllers:
+
 ```console
-go run cmd/generator/main.go "$PWD"
+make generate
 ```
 
 Run against a Kubernetes cluster:
@@ -30,13 +62,7 @@ Build, push, and install:
 make all
 ```
 
-Build binary:
-
-```console
-make build
-```
-
 ## Report a Bug
 
 For filing bugs, suggesting improvements, or requesting new features, please
-open an [issue](https://github.com/crossplane/upjet-provider-template/issues).
+open an [issue](https://github.com/polarpoint-io/provider-azuredevops/issues).
