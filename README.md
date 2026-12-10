@@ -44,12 +44,40 @@ Every kind uses the Terraform resource ID as its external name. To import an exi
 
 The `examples-generated/` directory has an example manifest for every kind.
 
+## Where to get it
+
+| | Location |
+|---|---|
+| Crossplane package | [`ghcr.io/polarpoint-io/provider-azuredevops`](https://github.com/polarpoint-io/provider-azuredevops/pkgs/container/provider-azuredevops) |
+| Latest version | `v0.1.0` |
+| Source | [github.com/polarpoint-io/provider-azuredevops](https://github.com/polarpoint-io/provider-azuredevops) |
+
+The package is public, so no image pull secret is needed. New versions are
+published to the same location by the *Publish Provider Package* workflow.
+
 ## Getting started
 
 Install the provider:
 
+```yaml
+apiVersion: pkg.crossplane.io/v1
+kind: Provider
+metadata:
+  name: provider-azuredevops
+spec:
+  package: ghcr.io/polarpoint-io/provider-azuredevops:v0.1.0
+```
+
+or apply the same manifest from this repository:
+
 ```console
 kubectl apply -f examples/install.yaml
+```
+
+With the Crossplane CLI:
+
+```console
+crossplane xpkg install provider ghcr.io/polarpoint-io/provider-azuredevops:v0.1.0
 ```
 
 Create a credentials secret and a `ProviderConfig`. The secret holds a JSON
